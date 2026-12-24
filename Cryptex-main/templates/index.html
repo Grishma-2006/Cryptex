@@ -1,0 +1,574 @@
+{% extends "base.html" %}
+
+{% block title %}Cryptex – Secure Hidden Messaging{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<header class="relative">
+    <div class="absolute inset-0 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-black/80 to-black"></div>
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/83870447-8f10-4def-ae66-9eaffada642b.png" alt="Abstract cyber security background with glowing purple and blue binary code flowing through dark circuits" class="w-full h-full object-cover" />
+    </div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32">
+        <div class="terminal-effect max-w-3xl mx-auto text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4 crypto-font gradient-text">Secure Message Encoding</h1>
+            <p class="text-lg text-violet-200 mb-8">Encode your confidential messages within images, audio, and video files using advanced steganography techniques.</p>
+            <div class="flex flex-col sm:flex-row justify-center items-center space-y-3 sm:space-y-0 sm:space-x-4">
+                <a href="#encoder" class="bg-violet-600 hover:bg-violet-700 text-white px-6 py-3 rounded-md text-sm font-medium shadow-lg hover:shadow-violet-500/30 transition-all duration-200">Get Started</a>
+                <a href="#features" class="bg-transparent hover:bg-violet-900/50 text-white px-6 py-3 rounded-md text-sm font-medium border border-violet-700 shadow-lg hover:shadow-violet-500/20 transition-all duration-200">Learn More</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Free Usage Banner -->
+{% if not is_authenticated %}
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+    <div class="terminal-effect p-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+        <div>
+            <h3 class="text-lg font-medium text-white">Free Usage</h3>
+            <p class="text-sm text-violet-300">You can use Cryptex for <span class="font-semibold text-white">{{ max_free_attempts }}</span> free encryptions per session.</p>
+            {% if free_attempts_left > 0 %}
+                <p class="text-sm text-violet-300">Remaining: <span class="font-semibold text-white">{{ free_attempts_left }}</span></p>
+            {% else %}
+                <p class="text-sm text-red-300">You have used all free attempts. Please <a class="text-white underline" href="{{ url_for('login') }}">log in</a> to continue.</p>
+            {% endif %}
+        </div>
+        <div class="text-sm text-violet-400">Your session is stored locally. Clearing cookies will reset free attempts.</div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Features Section -->
+<section id="features" class="py-20 bg-gradient-to-b from-black via-violet-900/10 to-black/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold mb-4 crypto-font">
+                <span class="gradient-text blinking-cursor">Advanced Encoding Technologies</span>
+            </h2>
+            <p class="text-violet-300 max-w-2xl mx-auto">Our platform utilizes cutting-edge cryptographic algorithms to hide messages in various media formats.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Image Feature -->
+            <div class="media-card bg-violet-900/20 rounded-lg overflow-hidden transition-all duration-300 ease-in-out border border-violet-800/50">
+                <div class="p-4">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-violet-500/20 p-3 rounded-full">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-violet-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <h3 class="ml-3 text-lg font-medium text-white">Image Steganography</h3>
+                    </div>
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8d36f164-9538-4064-873a-d4088ab1ea21.png" alt="Example of image steganography showing same image before and after encoding message with purple glow effect" class="w-full h-48 object-cover rounded border border-violet-800" />
+                    <p class="mt-4 text-violet-300 text-sm">Hide messages within image files without visible changes. Supports PNG, JPEG, and BMP formats.</p>
+                </div>
+            </div>
+            
+            <!-- Audio Feature -->
+            <div class="media-card bg-indigo-900/20 rounded-lg overflow-hidden transition-all duration-300 ease-in-out border border-indigo-800/50">
+                <div class="p-4">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-indigo-500/20 p-3 rounded-full">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                            </svg>
+                        </div>
+                        <h3 class="ml-3 text-lg font-medium text-white">Audio Embedding</h3>
+                    </div>
+                    <div class="relative">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d854c2e9-dd76-4d6c-84a6-0239d24e51b3.png" alt="Audio waveform visualization showing encoded message embedded with blue glow effect" class="w-full h-48 object-cover rounded border border-indigo-800" />
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <button class="bg-indigo-600/80 hover:bg-indigo-700/90 text-white rounded-full p-3 glow-effect transition-all duration-200">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M12 6a7.975 7.975 0 015.657 2.343m0 0a7.975 7.975 0 010 11.314m-11.314 0a7.975 7.975 0 010-11.314m0 0a7.975 7.975 0 00-5.657-2.343" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <p class="mt-4 text-indigo-300 text-sm">Embed secret messages into audio files with imperceptible modifications.</p>
+                </div>
+            </div>
+            
+            <!-- Video Feature -->
+            <div class="media-card bg-purple-900/20 rounded-lg overflow-hidden transition-all duration-300 ease-in-out border border-purple-800/50">
+                <div class="p-4">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-purple-500/20 p-3 rounded-full">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <h3 class="ml-3 text-lg font-medium text-white">Video Concealment</h3>
+                    </div>
+                    <div class="relative">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1dbb9c59-8267-4766-8bcc-7ad9a6b88640.png" alt="Video frames comparison showing before and after message encoding with violet digital distortion" class="w-full h-48 object-cover rounded border border-purple-800" />
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <button class="bg-purple-600/80 hover:bg-purple-700/90 text-white rounded-full p-3 glow-effect transition-all duration-200">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <p class="mt-4 text-purple-300 text-sm">Hide messages in video files leveraging temporal and spatial redundancy.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Encoder Section -->
+<section id="encoder" class="py-20 bg-black/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold mb-4 crypto-font">
+                <span class="gradient-text blinking-cursor">Message Encoder</span>
+            </h2>
+            <p class="text-violet-300 max-w-2xl mx-auto">Transform your plaintext into encrypted content embedded within media files.</p>
+        </div>
+        <div id="app-notification" class="hidden max-w-3xl mx-auto mb-6 rounded-md p-4 text-sm"></div>
+        <div class="terminal-effect max-w-3xl mx-auto">
+            <div class="grid grid-cols-1 gap-6">
+                <div>
+                    <label for="message" class="block text-sm font-medium text-violet-300 mb-1">Secret Message</label>
+                    <textarea id="message" rows="4" class="w-full px-3 py-2 text-violet-200 bg-violet-900/20 border border-violet-800 rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent placeholder-violet-700" placeholder="Enter your confidential message here..."></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-violet-300 mb-1">Select Media Type</label>
+                    <div class="grid grid-cols-3 gap-4">
+                        <button onclick="selectMedia('image')" id="image-btn" class="media-type-btn py-2 px-4 border border-violet-800 rounded-md bg-violet-900/20 text-violet-300 hover:bg-violet-800/30 hover:text-white hover:border-violet-400 transition-all duration-200">
+                            Image
+                        </button>
+                        <button onclick="selectMedia('audio')" id="audio-btn" class="media-type-btn py-2 px-4 border border-violet-800 rounded-md bg-violet-900/20 text-violet-300 hover:bg-violet-800/30 hover:text-white hover:border-violet-400 transition-all duration-200">
+                            Audio
+                        </button>
+                        <button onclick="selectMedia('video')" id="video-btn" class="media-type-btn py-2 px-4 border border-violet-800 rounded-md bg-violet-900/20 text-violet-300 hover:bg-violet-800/30 hover:text-white hover:border-violet-400 transition-all duration-200">
+                            Video
+                        </button>
+                    </div>
+                </div>
+                <div id="image-section">
+                    <div id="image-preview" class="mt-2"></div>
+                    <label class="block text-sm font-medium text-violet-300 mb-1">Upload Cover Image</label>
+                    <div class="flex items-center justify-center w-full">
+                        <label class="flex flex-col w-full h-32 border-2 border-dashed border-violet-800 hover:border-violet-700 hover:bg-violet-900/10 rounded-md cursor-pointer transition-all duration-200">
+                            <div class="flex flex-col items-center justify-center pt-5">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-violet-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                                <p class="pt-1 text-sm tracking-wider text-violet-600">Select an image to hide your message</p>
+                            </div>
+                            <input id="image-upload" type="file" class="opacity-0" accept="image/*" onchange="handleFileSelection('image')" />
+                        </label>
+                    </div>
+                    <div id="image-file-info" class="hidden text-xs text-violet-400 mt-2"></div>
+                    <button id="image-remove-btn" class="hidden mt-2 px-3 py-1 text-xs font-medium rounded-md bg-red-700 text-white border border-red-800 hover:bg-red-800 hover:border-red-600 hover:shadow-lg transition-transform transform hover:scale-105" onclick="removeSelectedFile('image')">Remove selected file</button>
+                </div>
+                <div id="audio-section" class="hidden">
+                    <div id="audio-preview" class="mt-2"></div>
+                    <label class="block text-sm font-medium text-violet-300 mb-1">Upload Audio File</label>
+                    <div class="flex items-center justify-center w-full">
+                        <label class="flex flex-col w-full h-32 border-2 border-dashed border-violet-800 hover:border-violet-700 hover:bg-violet-900/10 rounded-md cursor-pointer transition-all duration-200">
+                            <div class="flex flex-col items-center justify-center pt-5">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-violet-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                                </svg>
+                                <p class="pt-1 text-sm tracking-wider text-violet-600">Select an audio file to hide your message</p>
+                            </div>
+                            <input id="audio-upload" type="file" class="opacity-0" accept="audio/*" onchange="handleFileSelection('audio')" />
+                        </label>
+                    </div>
+                    <div id="audio-file-info" class="hidden text-xs text-violet-400 mt-2"></div>
+                    <button id="audio-remove-btn" class="hidden mt-2 px-3 py-1 text-xs font-medium rounded-md bg-red-700 text-white border border-red-800 hover:bg-red-800 hover:border-red-600 hover:shadow-lg transition-transform transform hover:scale-105" onclick="removeSelectedFile('audio')">Remove selected file</button>
+                </div>
+                <div id="video-section" class="hidden">
+                    <div id="video-preview" class="mt-2"></div>
+                    <label class="block text-sm font-medium text-violet-300 mb-1">Upload Video File</label>
+                    <div class="flex items-center justify-center w-full">
+                        <label class="flex flex-col w-full h-32 border-2 border-dashed border-violet-800 hover:border-violet-700 hover:bg-violet-900/10 rounded-md cursor-pointer transition-all duration-200">
+                            <div class="flex flex-col items-center justify-center pt-5">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-violet-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                </svg>
+                                <p class="pt-1 text-sm tracking-wider text-violet-600">Select a video file to hide your message</p>
+                            </div>
+                            <input id="video-upload" type="file" class="opacity-0" accept="video/*" onchange="handleFileSelection('video')" />
+                        </label>
+                    </div>
+                    <div id="video-file-info" class="hidden text-xs text-violet-400 mt-2"></div>
+                    <button id="video-remove-btn" class="hidden mt-2 px-3 py-1 text-xs font-medium rounded-md bg-red-700 text-white border border-red-800 hover:bg-red-800 hover:border-red-600 hover:shadow-lg transition-transform transform hover:scale-105" onclick="removeSelectedFile('video')">Remove selected file</button>
+                </div>
+                <div class="flex justify-end">
+                    <button id="encode-btn" onclick="encodeAndSend()" class="bg-violet-600 hover:bg-violet-700 text-white px-6 py-2 rounded-md text-sm font-medium shadow-lg glow-effect hover:shadow-violet-500/40 transition-all duration-200">
+                        Send Encrypted Message
+                    </button>
+                </div>
+                <div id="code-display" class="hidden mt-6 p-4 bg-violet-900/20 border border-violet-800 rounded-md">
+                    <h3 class="text-lg font-medium text-violet-300 mb-2">Encryption Successful!</h3>
+                    <p class="text-violet-400 mb-4">Share this code with the receiver:</p>
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:space-x-4">
+                        <span class="text-2xl font-mono text-white bg-violet-800 px-4 py-2 rounded" id="generated-code"></span>
+                        <button onclick="copyCode()" class="mt-2 sm:mt-0 bg-violet-600 hover:bg-violet-700 text-white px-4 py-2 rounded-md text-sm font-medium transition-all duration-200" id="copy-code-btn">Copy Code</button>
+                    </div>
+                    <p class="text-xs text-violet-500 mt-2">Code expires in 15 minutes.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Decrypt Image Section -->
+<section id="decoder" class="py-20 bg-black/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold mb-4 crypto-font">
+                <span class="gradient-text blinking-cursor">Decrypt Image</span>
+            </h2>
+            <p class="text-violet-300 max-w-2xl mx-auto">Enter the 6-digit code to retrieve and decrypt the hidden message.</p>
+        </div>
+        <div class="terminal-effect max-w-3xl mx-auto">
+            <div class="grid grid-cols-1 gap-6">
+                <div>
+                    <label for="decrypt-code" class="block text-sm font-medium text-violet-300 mb-1">6-Digit Decryption Code</label>
+                    <input id="decrypt-code" type="text" maxlength="6" pattern="\d{6}" class="w-full px-3 py-2 text-violet-200 bg-violet-900/20 border border-violet-800 rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent placeholder-violet-700" placeholder="Enter the 6-digit code..." />
+                </div>
+                <div class="hidden" id="decrypted-result">
+                    <div class="text-center">
+                        <label class="block text-sm font-medium text-violet-300 mb-1">Decrypted Image</label>
+                        <img id="decrypted-image" class="w-full max-w-md mx-auto rounded border border-violet-800" alt="Decrypted image" />
+                    </div>
+                    <div class="hidden mt-6" id="message-result">
+                        <label for="decrypted-message" class="block text-sm font-medium text-violet-300 mb-1">Decrypted Message</label>
+                        <textarea id="decrypted-message" rows="6" class="w-full px-3 py-2 text-violet-200 bg-violet-900/20 border border-violet-800 rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent" readonly></textarea>
+                    </div>
+                </div>
+                <div class="flex justify-end">
+                    <button id="decrypt-btn" onclick="decryptImage()" class="bg-violet-600 hover:bg-violet-700 text-white px-6 py-2 rounded-md text-sm font-medium shadow-lg glow-effect hover:shadow-violet-500/40 transition-all duration-200">
+                        Decrypt Image
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Loading Overlay -->
+<div id="loading-overlay" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center">
+    <div class="flex flex-col items-center">
+        <div class="w-16 h-16 border-4 border-violet-500 border-t-transparent rounded-full animate-spin"></div>
+        <p id="loading-text" class="mt-4 text-white text-sm">Processing...</p>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const APP = {{ app_data | tojson | safe }};
+
+    // Simple alert / notification helper
+    function showNotification(message, type = 'error') {
+        const container = document.getElementById('app-notification');
+        if (!container) return;
+        container.textContent = message;
+        container.classList.remove('hidden', 'bg-red-700/60', 'bg-emerald-700/60', 'text-red-100', 'text-emerald-100');
+        if (type === 'success') {
+            container.classList.add('bg-emerald-700/60', 'text-emerald-100');
+        } else {
+            container.classList.add('bg-red-700/60', 'text-red-100');
+        }
+    }
+
+    function clearNotification() {
+        const container = document.getElementById('app-notification');
+        if (!container) return;
+        container.classList.add('hidden');
+        container.textContent = '';
+    }
+
+    // Login status helpers
+    function isAuthenticated() {
+        return APP.isAuthenticated === true;
+    }
+
+    function mediaAllowed() {
+        return isAuthenticated() || (APP.freeAttemptsLeft > 0);
+    }
+
+    function consumeAttempt() {
+        if (!isAuthenticated() && APP.freeAttemptsLeft > 0) {
+            APP.freeAttemptsLeft -= 1;
+        }
+    }
+
+    // Currently selected media type (image / audio / video)
+    let selectedMedia = 'image';
+    const mediaObjectUrls = {};
+
+    // Media type selection
+    function selectMedia(type) {
+        if (selectedMedia && selectedMedia !== type) {
+            removeSelectedFile(selectedMedia);
+        }
+        selectedMedia = type;
+
+        document.getElementById('image-section').classList.add('hidden');
+        document.getElementById('audio-section').classList.add('hidden');
+        document.getElementById('video-section').classList.add('hidden');
+        document.getElementById(`${type}-section`).classList.remove('hidden');
+
+        // Update active button state
+        document.querySelectorAll('.media-type-btn').forEach(btn => {
+            btn.classList.remove('bg-violet-700/30', 'text-white', 'border-violet-400');
+            btn.classList.add('bg-violet-900/20', 'text-violet-300', 'border-violet-800');
+        });
+        document.getElementById(`${type}-btn`).classList.remove('bg-violet-900/20', 'text-violet-300', 'border-violet-800');
+        document.getElementById(`${type}-btn`).classList.add('bg-violet-700/30', 'text-white', 'border-violet-400');
+    }
+
+    function handleFileSelection(type) {
+        const input = document.getElementById(`${type}-upload`);
+        const preview = document.getElementById(`${type}-preview`);
+        const info = document.getElementById(`${type}-file-info`);
+        const removeBtn = document.getElementById(`${type}-remove-btn`);
+        const file = input.files[0];
+
+        // Reset preview + info
+        preview.innerHTML = '';
+        info.classList.add('hidden');
+        removeBtn.classList.add('hidden');
+
+        if (!file) return;
+
+        // Revoke previous object URL if existing
+        if (mediaObjectUrls[type]) {
+            URL.revokeObjectURL(mediaObjectUrls[type]);
+        }
+
+        const url = URL.createObjectURL(file);
+        mediaObjectUrls[type] = url;
+
+        if (type === 'image') {
+            const img = document.createElement('img');
+            img.src = url;
+            img.alt = 'Selected image preview';
+            img.className = 'w-full h-48 object-cover rounded border border-violet-800';
+            preview.appendChild(img);
+        } else if (type === 'audio') {
+            const audio = document.createElement('audio');
+            audio.controls = true;
+            audio.src = url;
+            audio.className = 'w-full';
+            preview.appendChild(audio);
+        } else if (type === 'video') {
+            const video = document.createElement('video');
+            video.controls = true;
+            video.src = url;
+            video.className = 'w-full rounded border border-violet-800';
+            preview.appendChild(video);
+        }
+
+        info.textContent = `${file.name} • ${Math.round(file.size / 1024)} KB`;
+        info.classList.remove('hidden');
+        removeBtn.classList.remove('hidden');
+    }
+
+    function removeSelectedFile(type) {
+        const input = document.getElementById(`${type}-upload`);
+        const preview = document.getElementById(`${type}-preview`);
+        const info = document.getElementById(`${type}-file-info`);
+        const removeBtn = document.getElementById(`${type}-remove-btn`);
+
+        if (mediaObjectUrls[type]) {
+            URL.revokeObjectURL(mediaObjectUrls[type]);
+            delete mediaObjectUrls[type];
+        }
+
+        if (input) input.value = '';
+        if (preview) preview.innerHTML = '';
+        if (info) info.classList.add('hidden');
+        if (removeBtn) removeBtn.classList.add('hidden');
+    }
+
+    // Automatic encoding and sending
+    function encodeAndSend() {
+        clearNotification();
+
+        if (!mediaAllowed()) {
+            showNotification('You have used all free attempts. Please log in or sign up to continue.', 'error');
+            return;
+        }
+
+        const message = document.getElementById('message').value;
+        const mediaType = selectedMedia || 'image';
+        const fileInput = document.getElementById(`${mediaType}-upload`);
+        const file = fileInput?.files[0];
+
+        if (!message || !file) {
+            showNotification('Please enter a message and select a file.', 'error');
+            return;
+        }
+
+        const btn = document.getElementById('encode-btn');
+        const originalText = btn.textContent;
+        btn.disabled = true;
+        btn.innerHTML = `<svg class="animate-spin -ml-1 mr-1 h-4 w-4 text-white inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Encrypting...`;
+        showLoading('Encrypting message...');
+
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('message', message);
+
+        fetch('/api/encode', {
+            method: 'POST',
+            body: formData,
+        })
+            .then(async (res) => {
+                if (!res.ok) {
+                    const text = await res.text();
+                    throw new Error(text || `Server error (status ${res.status})`);
+                }
+                return res.json();
+            })
+            .then((data) => {
+                if (data.success) {
+                    document.getElementById('generated-code').textContent = data.code;
+                    document.getElementById('code-display').classList.remove('hidden');
+                    consumeAttempt();
+                    updateFreeAttemptsBanner();
+                    document.getElementById('code-display').scrollIntoView({ behavior: 'smooth' });
+                    showNotification('Message encrypted successfully! Share the code to decrypt.', 'success');
+                } else {
+                    showNotification(data.error || 'Unknown error', 'error');
+                }
+            })
+            .catch((err) => {
+                showNotification(`Failed to reach the server: ${err}`, 'error');
+            })
+            .finally(() => {
+                btn.disabled = false;
+                btn.textContent = originalText;
+                hideLoading();
+            });
+    }
+
+    function updateFreeAttemptsBanner() {
+        // Reload page to reflect updated attempts count.
+        // This keeps server-side count in sync.
+        if (!isAuthenticated()) {
+            window.location.reload();
+        }
+    }
+
+    // Encrypt button pulse effect
+    const messageInput = document.getElementById('message');
+    if (messageInput) {
+        messageInput.addEventListener('input', () => {
+            if (messageInput.value.length > 10) {
+                document.getElementById('encode-btn').classList.add('animate-pulse');
+            } else {
+                document.getElementById('encode-btn').classList.remove('animate-pulse');
+            }
+        });
+    }
+
+    function copyCode() {
+        const code = document.getElementById('generated-code').textContent;
+        navigator.clipboard.writeText(code).then(() => {
+            const btn = document.getElementById('copy-code-btn');
+            const originalText = btn.textContent;
+            btn.textContent = 'Copied!';
+            btn.classList.add('bg-green-600', 'hover:bg-green-700');
+            btn.classList.remove('bg-violet-600', 'hover:bg-violet-700');
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.classList.remove('bg-green-600', 'hover:bg-green-700');
+                btn.classList.add('bg-violet-600', 'hover:bg-violet-700');
+            }, 2000);
+        }).catch(() => {
+            showNotification('Failed to copy code', 'error');
+        });
+    }
+
+    function decryptImage() {
+        clearNotification();
+
+        const code = document.getElementById('decrypt-code').value;
+
+        if (!code) {
+            showNotification('Please enter the 6-digit code', 'error');
+            return;
+        }
+
+        if (code.length !== 6 || !/^\d{6}$/.test(code)) {
+            showNotification('Please enter a valid 6-digit code', 'error');
+            return;
+        }
+
+        document.getElementById('decrypted-result').classList.add('hidden');
+        document.getElementById('message-result').classList.add('hidden');
+
+        const btn = document.getElementById('decrypt-btn');
+        const originalText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Decrypting...';
+        showLoading('Decrypting message and image...');
+
+        const formData = new FormData();
+        formData.append('code', code);
+
+        fetch('/api/decrypt_message', {
+            method: 'POST',
+            body: formData,
+        })
+            .then(async (res) => {
+                if (!res.ok) {
+                    const text = await res.text();
+                    throw new Error(text || `Server error (status ${res.status})`);
+                }
+                return res.json();
+            })
+            .then((data) => {
+                if (data.success && data.image && typeof data.message === 'string') {
+                    document.getElementById('decrypted-image').src = 'data:image/png;base64,' + data.image;
+                    document.getElementById('decrypted-message').value = data.message;
+                    document.getElementById('decrypted-result').classList.remove('hidden');
+                    document.getElementById('message-result').classList.remove('hidden');
+                    document.getElementById('decrypted-result').scrollIntoView({ behavior: 'smooth' });
+                    showNotification('Message and image decrypted successfully.', 'success');
+                } else {
+                    showNotification(data.error || 'Failed to decrypt the message and image.', 'error');
+                }
+            })
+            .catch((err) => {
+                showNotification(`Failed to reach the server: ${err}`, 'error');
+            })
+            .finally(() => {
+                btn.disabled = false;
+                btn.textContent = originalText;
+                hideLoading();
+            });
+    }
+
+    function showLoading(message) {
+        document.getElementById('loading-text').textContent = message;
+        document.getElementById('loading-overlay').classList.remove('hidden');
+    }
+
+    function hideLoading() {
+        document.getElementById('loading-overlay').classList.add('hidden');
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        selectMedia('image');
+
+        if (!mediaAllowed()) {
+            const btn = document.getElementById('encode-btn');
+            btn.disabled = true;
+            btn.classList.add('opacity-50', 'cursor-not-allowed');
+        }
+    });
+</script>
+{% endblock %}
